@@ -23,8 +23,24 @@
         <a href="about.html" class="active">About Us</a>
         <a href="products.html">Products</a>
       </nav>
-      <!-- CTA specifically redirects to products.html -->
-      <a class="nav-cta" href="products.html">Our Catalog</a>
+      
+      <!-- NEW: Header Actions (Language Dropdown + Button) -->
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Our Custom Beautiful Dropdown -->
+        <div class="custom-lang-selector">
+          <select id="customLanguageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </div>
+        
+        <!-- The UGLY Google widget is now hidden here! -->
+        <div id="google_translate_element" style="display: none;"></div>
+        
+        <a class="nav-cta" href="products.html">Our Catalog</a>
+      </div>
     </div>
   </header>
 
@@ -43,15 +59,35 @@
       <div class="about-content">
         <div>
           <h2 style="font-size: 28px; color: var(--forest); margin-bottom: 20px;">Who We Are</h2>
-          <p>Nutripleks Biotech Pvt. Ltd. was founded with a singular mission: to bridge the gap between advanced agricultural science and everyday farming practices. Recognizing the challenges posed by degraded soils and unpredictable climates, we set out to create nutritional solutions that work *with* nature rather than against it.</p>
+          <p>Nutripleks Biotech Pvt. Ltd. was founded with a singular mission: to bridge the gap between advanced agricultural science and everyday farming practices. Recognizing the challenges posed by degraded soils and unpredictable climates, we set out to create nutritional solutions that work with nature rather than against it.</p>
           <p>From our state-of-the-art manufacturing facility in the Shendra MIDC, Chhatrapati Sambhajinagar, we develop, test, and distribute a comprehensive range of water-soluble NPK grades, chelated micronutrients, and innovative botanical biostimulants.</p>
           
           <h2 style="font-size: 28px; color: var(--forest); margin-top: 40px; margin-bottom: 20px;">Quality & Commitment</h2>
-          <p>We don't just mix chemicals; we engineer formulations. Every batch undergoes rigorous quality control to ensure 100% solubility, precise nutrient ratios, and optimal plant absorption. Our commitment is to the farmer's profitability, ensuring that every drop of Nutripleks translates into a healthier, heavier harvest.</p>
+          <p>We don't just mix chemicals, we engineer formulations. Every batch undergoes rigorous quality control to ensure 100% solubility, precise nutrient ratios, and optimal plant absorption. Our commitment is to the farmer's profitability, ensuring that every drop of Nutripleks translates into a healthier, heavier harvest.</p>
         </div>
-        <div class="about-image">
-          <!-- You can replace this placeholder with an actual image of your facility -->
-          <img src="https://placehold.co/600x500/e6ecdd/2f6b3a?text=Manufacturing+Facility+Image" alt="Nutripleks Facility">
+        <div class="carousel-container">
+          <!-- The 5 Videos -->
+          <video src="images/feedback1.mp4" class="carousel-item active" muted playsinline></video>
+          <video src="images/feedback2.mp4" class="carousel-item next" muted playsinline></video>
+          <video src="images/feedback3.mp4" class="carousel-item hidden" muted playsinline></video>
+          <video src="images/feedback4.mp4" class="carousel-item hidden" muted playsinline></video>
+          <video src="images/feedback5.mp4" class="carousel-item prev" muted playsinline></video>
+          
+          <!-- Arrows -->
+          <button class="carousel-nav prev-btn">&#10094;</button>
+          <button class="carousel-nav next-btn">&#10095;</button>
+
+          <!-- Audio Toggle -->
+          <button id="mute-toggle" class="mute-btn">🔇 Unmute</button>
+
+          <!-- Navigation Dots -->
+          <div class="carousel-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -92,5 +128,123 @@
     </div>
   </footer>
 
+  <!-- Video Carousel & Audio Logic -->
+  <script>
+    const videos = document.querySelectorAll('.carousel-item');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const muteToggleBtn = document.getElementById('mute-toggle');
+    
+    let currentIndex = 0;
+    let isMuted = true;
+
+    function updateCarousel() {
+      videos.forEach((vid, index) => {
+        // Reset all videos to hidden and paused
+        vid.className = 'carousel-item hidden';
+        vid.pause();
+        vid.currentTime = 0; // Rewinds background videos
+        vid.muted = isMuted; // Applies global mute state
+      });
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      // Calculate Prev and Next indices (looping around seamlessly)
+      let prevIndex = (currentIndex - 1 + videos.length) % videos.length;
+      let nextIndex = (currentIndex + 1) % videos.length;
+
+      // Apply 3D position classes
+      videos[currentIndex].className = 'carousel-item active';
+      videos[prevIndex].className = 'carousel-item prev';
+      videos[nextIndex].className = 'carousel-item next';
+
+      // Update active dot
+      dots[currentIndex].classList.add('active');
+
+      // Play the center video
+      let playPromise = videos[currentIndex].play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => { console.log("Autoplay prevented by browser."); });
+      }
+    }
+
+    // Arrow Buttons
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % videos.length;
+      updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + videos.length) % videos.length;
+      updateCarousel();
+    });
+
+    // Pagination Dots
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        updateCarousel();
+      });
+    });
+
+    // Click on a side video to bring it to the center
+    videos.forEach((vid, index) => {
+      vid.addEventListener('click', () => {
+        if (vid.classList.contains('prev') || vid.classList.contains('next')) {
+          currentIndex = index;
+          updateCarousel();
+        }
+      });
+
+      // Auto-advance when the currently playing video ends
+      vid.addEventListener('ended', () => {
+        if (vid.classList.contains('active')) {
+          currentIndex = (currentIndex + 1) % videos.length;
+          updateCarousel();
+        }
+      });
+    });
+
+    // Mute / Unmute Toggle
+    muteToggleBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      videos[currentIndex].muted = isMuted;
+      muteToggleBtn.textContent = isMuted ? "🔇 Unmute" : "🔊 Mute";
+    });
+
+    // Initialize the carousel on load
+    updateCarousel();
+  </script>
+
+  <!-- Persistent Language Translation Logic -->
+  <script type="text/javascript">
+    // 1. Initialize Google Translate but keep it invisible
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // 2. Function to change language and save to browser memory (Cookie)
+    function changeLanguage(langCode) {
+      // Set the Google Translate cookie for 30 days
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; max-age=" + (30 * 24 * 60 * 60);
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; domain=" + window.location.hostname + "; max-age=" + (30 * 24 * 60 * 60);
+      // Reload the page to apply the translation
+      window.location.reload();
+    }
+
+    // 3. On page load, make sure our custom dropdown matches the saved language
+    document.addEventListener("DOMContentLoaded", function() {
+      let cookieMatch = document.cookie.match(/googtrans=\/en\/([a-z]{2})/);
+      if (cookieMatch && cookieMatch[1]) {
+        document.getElementById('customLanguageSelect').value = cookieMatch[1];
+      }
+    });
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
 </body>
 </html>

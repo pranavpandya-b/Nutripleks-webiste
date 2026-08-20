@@ -23,7 +23,23 @@
         <a href="about.html">About Us</a>
         <a href="products.html" class="active">Products</a>
       </nav>
-      <a class="nav-cta" href="#contact">Enquire</a>
+      <!-- NEW: Header Actions (Language Dropdown + Button) -->
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Our Custom Beautiful Dropdown -->
+        <div class="custom-lang-selector">
+          <select id="customLanguageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </div>
+        
+        <!-- The UGLY Google widget is now hidden here! -->
+        <div id="google_translate_element" style="display: none;"></div>
+        
+        <a class="nav-cta" href="#contact">Enquire</a>
+      </div>
     </div>
   </header>
 
@@ -90,5 +106,35 @@
   <!-- Link the products JavaScript file -->
   <script src="products.js"></script>
 
+  <!-- Persistent Language Translation Logic -->
+  <script type="text/javascript">
+    // 1. Initialize Google Translate but keep it invisible
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // 2. Function to change language and save to browser memory (Cookie)
+    function changeLanguage(langCode) {
+      // Set the Google Translate cookie for 30 days
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; max-age=" + (30 * 24 * 60 * 60);
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; domain=" + window.location.hostname + "; max-age=" + (30 * 24 * 60 * 60);
+      // Reload the page to apply the translation
+      window.location.reload();
+    }
+
+    // 3. On page load, make sure our custom dropdown matches the saved language
+    document.addEventListener("DOMContentLoaded", function() {
+      let cookieMatch = document.cookie.match(/googtrans=\/en\/([a-z]{2})/);
+      if (cookieMatch && cookieMatch[1]) {
+        document.getElementById('customLanguageSelect').value = cookieMatch[1];
+      }
+    });
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
 </body>
 </html>

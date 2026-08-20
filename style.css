@@ -60,6 +60,7 @@ header.site {
   display: flex; align-items: baseline; gap: 8px;
   font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px;
   color: var(--forest); text-decoration: none;
+  margin-left: 30px;
 }
 /* Logo Sizing */
 .header-logo {
@@ -85,6 +86,59 @@ nav.links a:hover, nav.links a.active {
 }
 .nav-cta:hover { background: var(--pine); transform: translateY(-1px); }
 
+/* Pushes the header button to the left */
+header.site .nav-cta {
+  margin-right: 20px; /* Adjust this number to move it more or less to the left */
+}
+
+/* ==========================================================================
+   CUSTOM LANGUAGE SWITCHER & GOOGLE OVERRIDES
+   ========================================================================== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Our Beautiful Custom Dropdown */
+.custom-lang-selector select {
+  appearance: none; /* Removes the ugly default browser arrow */
+  -webkit-appearance: none;
+  background-color: var(--cream);
+  color: var(--forest);
+  border: 1px solid var(--sage-line);
+  border-radius: 100px;
+  padding: 8px 32px 8px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Custom Green Arrow SVG */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232f6b3a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.2s ease;
+}
+
+.custom-lang-selector select:hover {
+  border-color: var(--pine);
+}
+
+.custom-lang-selector select:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+/* 
+   RUTHLESSLY HIDE ALL GOOGLE TRANSLATE JUNK 
+*/
+#google_translate_element { display: none !important; }
+.goog-te-banner-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-tooltip { display: none !important; }
+.goog-tooltip:hover { display: none !important; }
+.goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+
 /* ==========================================================================
    SHARED HERO SECTION
    ========================================================================== */
@@ -106,10 +160,24 @@ nav.links a:hover, nav.links a.active {
 .hero-sub {
   margin-top: 26px; max-width: 46ch; font-size: 17px; line-height: 1.65; color: var(--ink-soft);
 }
+
+/* Hero Video Styling */
 .hero-art {
-  position: absolute; right: -6%; top: -10%; width: 52%; height: 130%;
-  opacity: .5; pointer-events: none;
-  background: radial-gradient(ellipse at center, var(--sage) 0%, transparent 68%);
+  position: absolute; 
+  right: 2%; /* Gives breathing room from the right edge */
+  top: 50%; 
+  transform: translateY(-50%); /* Perfectly centers it vertically */
+  width: 45%; /* Takes up the available blank space */
+  max-width: 600px;
+  z-index: 1;
+  pointer-events: none; /* Prevents the video from blocking clicks on nearby links */
+}
+.hero-video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px; /* Smooth, modern rounded corners */
+  box-shadow: 0 20px 40px rgba(47, 107, 58, 0.15); /* A subtle green-tinted shadow */
+  object-fit: cover;
 }
 /* Hero Statistics (Products Page) */
 .hero-meta {
@@ -148,11 +216,145 @@ nav.links a:hover, nav.links a.active {
   display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 40px 0 80px;
 }
 .about-content p { color: var(--ink-soft); line-height: 1.7; font-size: 16px; margin-bottom: 20px;}
-.about-image {
-  background: var(--sage); border-radius: 8px; min-height: 300px;
-  display: flex; align-items: center; justify-content: center; color: var(--pine); font-weight: 600;
+
+/* ==========================================================================
+   VIDEO CAROUSEL (ABOUT PAGE)
+   ========================================================================== */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 520px; /* Fixed height to hold the floating videos */
+  background: var(--sage);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(22, 36, 26, 0.08);
 }
 
+/* Individual Video Items */
+.carousel-item {
+  position: absolute;
+  top: 50%;
+  width: 250px; /* Perfect width for portrait videos */
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+}
+
+/* Carousel 3D States */
+.carousel-item.hidden {
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.carousel-item.prev {
+  left: 15%; /* Peeks out on the left */
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.carousel-item.next {
+  left: 85%; /* Peeks out on the right */
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.carousel-item.active {
+  left: 50%; /* Front and center */
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+  cursor: default; /* Center item is playing, not a click target */
+  box-shadow: 0 20px 40px rgba(22, 36, 26, 0.25);
+}
+
+/* Left / Right Navigation Arrows */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(250, 248, 242, 0.85);
+  color: var(--forest);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: background 0.2s, transform 0.2s;
+}
+.carousel-nav:hover { background: var(--paper); transform: translateY(-50%) scale(1.05); }
+.carousel-nav.prev-btn { left: 16px; }
+.carousel-nav.next-btn { right: 16px; }
+
+/* Pagination Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(47, 107, 58, 0.3); /* Faded green */
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.dot.active {
+  background: var(--pine); /* Solid green */
+  transform: scale(1.3);
+}
+
+
+/* Mobile Screen Adjustment */
+@media (max-width: 520px) {
+  .carousel-item { width: 190px; } /* Shrinks slightly so side videos don't overflow screen */
+  .carousel-container { height: 420px; }
+}
+
+/* NEW: Mute/Unmute Button Styling */
+.mute-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(22, 36, 26, 0.75); /* Semi-transparent dark green */
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease;
+  z-index: 10;
+}
+
+.mute-btn:hover {
+  background: var(--pine);
+}
 /* ==========================================================================
    PAGE SPECIFIC: PRODUCTS CATALOGUE
    ========================================================================== */
@@ -303,4 +505,23 @@ footer .flinks a:hover { opacity: 1; color: #a9d19f; }
   .card { aspect-ratio: 3/4; }
   .card .overlay h3 { font-size: 17px; }
   .card .overlay p { font-size: 11.5px; -webkit-line-clamp: 4; }
+}
+
+@media (max-width: 860px) {
+  .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  nav.links { display: none; } 
+  .hero { padding: 64px 0 46px; display: flex; flex-direction: column; } /* Added Flexbox */
+  .hero .wrap { order: 1; } /* Keeps text on top */
+  .about-content { grid-template-columns: 1fr; }
+  
+  /* Mobile Video Adjustments */
+  .hero-art {
+    position: relative; /* Takes it out of absolute floating mode */
+    order: 2; /* Forces video to drop below the text */
+    width: 100%;
+    top: 0;
+    transform: none;
+    padding: 0 28px; /* Matches the text padding */
+    margin-top: 40px;
+  }
 }

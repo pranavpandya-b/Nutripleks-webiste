@@ -15,23 +15,48 @@
   <!-- GLOBAL HEADER -->
   <header class="site">
     <div class="wrap nav-row">
+      <!-- Brand Logo -->
       <a class="wordmark" href="index.html">
         <img src="images/logo1.svg" alt="Nutripleks Biotech Logo" class="header-logo">
       </a>
+
+      <!-- Navigation Links -->
       <nav class="links">
         <a href="index.html" class="active">Home</a>
         <a href="about.html">About Us</a>
         <a href="products.html">Products</a>
       </nav>
-      <!-- CTA specifically redirects to products.html -->
-      <a class="nav-cta" href="products.html">Our Catalog</a>
+
+      <!-- NEW: Header Actions (Language Dropdown + Button) -->
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Our Custom Beautiful Dropdown -->
+        <div class="custom-lang-selector">
+          <select id="customLanguageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </div>
+        
+        <!-- The UGLY Google widget is now hidden here! -->
+        <div id="google_translate_element" style="display: none;"></div>
+        
+        <a class="nav-cta" href="products.html">Our Catalog</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-art">
+        <!-- The muted and playsinline attributes are REQUIRED for browsers to allow autoplay -->
+        <video autoplay loop muted playsinline class="hero-video">
+          <source src="images/nutripleks-logo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
       <div class="wrap">
         <div class="hero-eyebrow">Advanced Bio-Nutrition</div>
         <h1>Rooted in science,<br><em>grown</em> for the field.</h1>
@@ -50,12 +75,24 @@
           <p>Every formulation is developed in-house by our team of agronomists and biotech experts, ensuring maximum bio-availability and targeted crop nourishment.</p>
         </div>
         <div class="feature-block">
-          <h3>100% Water Soluble</h3>
-          <p>Our NPK grades and micronutrients are designed for modern drip fertigation and foliar applications, leaving zero residue and preventing soil clogging.</p>
+          <h3>Expert Agronomy Support</h3>
+          <p>Our dedicated team works directly with farmers, offering field-tested guidance and tailored nutrient schedules to maximize crop health and profitability.</p>
         </div>
         <div class="feature-block">
           <h3>Sustainable Yields</h3>
           <p>We believe in enriching the soil while boosting the harvest. Our botanical extracts and biostimulants build long-term plant resilience against climate stress.</p>
+        </div>
+        <div class="feature-block">
+          <h3>100% Water Soluble</h3>
+          <p>Our NPK grades and micronutrients are designed for modern drip fertigation and foliar applications, leaving zero residue and preventing soil clogging.</p>
+        </div>
+        <div class="feature-block">
+          <h3>Chelated Micronutrients</h3>
+          <p>Delivering essential minerals exactly when your crops need them. Our highly bioavailable micronutrients eliminate interveinal chlorosis and promote vibrant, market-ready fruits and vegetables.</p>
+        </div>
+        <div class="feature-block">
+          <h3>Botanical Biostimulants</h3>
+          <p>Engineered to work with nature, our bio-nutritional formulas boost natural plant immunity, reduce flower drop, and help growth-retarded crops recover their full yield potential.</p>
         </div>
       </div>
     </section>
@@ -96,5 +133,35 @@
     </div>
   </footer>
 
+  <!-- Persistent Language Translation Logic -->
+  <script type="text/javascript">
+    // 1. Initialize Google Translate but keep it invisible
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // 2. Function to change language and save to browser memory (Cookie)
+    function changeLanguage(langCode) {
+      // Set the Google Translate cookie for 30 days
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; max-age=" + (30 * 24 * 60 * 60);
+      document.cookie = "googtrans=/en/" + langCode + "; path=/; domain=" + window.location.hostname + "; max-age=" + (30 * 24 * 60 * 60);
+      // Reload the page to apply the translation
+      window.location.reload();
+    }
+
+    // 3. On page load, make sure our custom dropdown matches the saved language
+    document.addEventListener("DOMContentLoaded", function() {
+      let cookieMatch = document.cookie.match(/googtrans=\/en\/([a-z]{2})/);
+      if (cookieMatch && cookieMatch[1]) {
+        document.getElementById('customLanguageSelect').value = cookieMatch[1];
+      }
+    });
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
 </body>
 </html>
