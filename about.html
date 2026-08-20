@@ -18,7 +18,7 @@
       <a class="wordmark" href="index.html">
         <img src="images/logo1.svg" alt="Nutripleks Biotech Logo" class="header-logo">
       </a>
-      <nav class="links">
+      <nav class="links" id="mobile-menu">
         <a href="index.html">Home</a>
         <a href="about.html" class="active">About Us</a>
         <a href="products.html">Products</a>
@@ -40,6 +40,11 @@
         <div id="google_translate_element" style="display: none;"></div>
         
         <a class="nav-cta" href="products.html">Our Catalog</a>
+        
+        <!-- NEW: Hamburger Menu Button -->
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -245,6 +250,13 @@
     });
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Mobile Menu Toggle Script -->
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('is-open');
+    });
+  </script>
   
 </body>
 </html>

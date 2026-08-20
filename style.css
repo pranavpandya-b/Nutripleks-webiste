@@ -61,7 +61,19 @@ header.site {
   font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px;
   color: var(--forest); text-decoration: none;
   margin-left: 30px;
+  flex-shrink: 0;
 }
+/* NEW: Desktop Hamburger Hidden */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--forest);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+}
+
 /* Logo Sizing */
 .header-logo {
   height: 40px;
@@ -508,20 +520,51 @@ footer .flinks a:hover { opacity: 1; color: #a9d19f; }
 }
 
 @media (max-width: 860px) {
-  .foot-grid { grid-template-columns: 1fr; gap: 28px; }
-  nav.links { display: none; } 
-  .hero { padding: 64px 0 46px; display: flex; flex-direction: column; } /* Added Flexbox */
-  .hero .wrap { order: 1; } /* Keeps text on top */
-  .about-content { grid-template-columns: 1fr; }
+  /* Fix Header Proportions */
+  .wordmark { margin-left: 0; } /* Reclaims space */
+  .header-logo { height: 38px !important; } /* Keeps logo prominent */
+  .header-actions { gap: 8px; }
   
-  /* Mobile Video Adjustments */
+  /* Shrink buttons to fit next to logo */
+  header.site .nav-cta { margin-right: 0; padding: 6px 10px; font-size: 11px; }
+  .custom-lang-selector select { padding: 6px 22px 6px 10px; font-size: 11px; background-position: right 6px center; }
+
+  /* Activate Mobile Menu */
+  .menu-toggle { display: flex; align-items: center; }
+  
+  nav.links { 
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+    gap: 20px;
+    border-bottom: 1px solid var(--sage-line);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    display: none; /* Hidden by default */
+  }
+  
+  nav.links.is-open {
+    display: flex; /* Shows when clicked */
+  }
+
+  /* Existing Mobile Layout Rules */
+  .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero { padding: 64px 0 46px; display: flex; flex-direction: column; }
+  .hero .wrap { order: 1; }
+  .about-content { grid-template-columns: 1fr; }
+  .hero-meta { gap: 28px; }
+  
   .hero-art {
-    position: relative; /* Takes it out of absolute floating mode */
-    order: 2; /* Forces video to drop below the text */
+    position: relative; 
+    order: 2; 
     width: 100%;
     top: 0;
     transform: none;
-    padding: 0 28px; /* Matches the text padding */
+    padding: 0 28px; 
     margin-top: 40px;
   }
 }
